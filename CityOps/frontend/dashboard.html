@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | CityOps</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .dashboard {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .dashboard h2 {
+      margin-bottom: 20px;
+    }
+
+    .issue-card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .issue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: white;
+    }
+
+    .pending { background: orange; }
+    .resolved { background: green; }
+
+    .issue-card p {
+      margin: 8px 0;
+    }
+
+    select {
+      padding: 6px;
+      border-radius: 4px;
+    }
+
+    .logout {
+      float: right;
+      cursor: pointer;
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  if (localStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "admin-login.html";
+  }
+</script>
+
+<nav class="navbar">
+  <a class="nav-brand">CityOps Admin</a>
+  <span class="logout" onclick="logout()">Logout</span>
+</nav>
+
+<div class="dashboard">
+  <h2>Reported Civic Issues</h2>
+
+  <div id="issueList"></div>
+</div>
+
+<script>
+  const issueList = document.getElementById("issueList");
+  let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+  if (issues.length === 0) {
+    issueList.innerHTML = "<p>No issues reported yet.</p>";
+  }
+
+  issues.forEach((issue, index) => {
+    const card = document.createElement("div");
+    card.className = "issue-card";
+
+    card.innerHTML = `
+      <div class="issue-header">
+        <h3>${issue.title}</h3>
+        <span class="badge ${issue.status === 'Resolved' ? 'resolved' : 'pending'}">
+          ${issue.status || "Pending"}
+        </span>
+      </div>
+
+      <p><strong>Category:</strong> ${issue.category}</p>
+      <p>${issue.description}</p>
+
+      <label>Status:</label>
+      <select onchange="updateStatus(${index}, this.value)">
+        <option ${issue.status === "Pending" ? "selected" : ""}>Pending</option>
+        <option ${issue.status === "Resolved" ? "selected" : ""}>Resolved</option>
+      </select>
+    `;
+
+    issueList.appendChild(card);
+  });
+
+  function updateStatus(index, value) {
+    issues[index].status = value;
+    localStorage.setItem("issues", JSON.stringify(issues));
+    location.reload();
+  }
+
+  function logout() {
+    localStorage.removeItem("adminLoggedIn");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

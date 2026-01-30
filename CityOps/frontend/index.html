@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityOps – Civic Issue Reporting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <img src="WhatsApp Image 2026-01-30 at 03.00.29.jpeg" alt="LOGO" width="70" height="50">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="myissues.html">My Issues</a>
+      <a href="admin.html">Admin Dashboard</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Report Civic Issues. Get Them Fixed.</h1>
+      <p class="hero-tagline">
+        CityOps helps citizens report road damage, garbage, water, electricity, and other civic problems. 
+        Your reports go to the right authorities—and our AI helps prioritize and summarize them.
+      </p>
+      <div class="hero-actions">
+        <a href="report.html" class="btn btn-primary">Report an Issue</a>
+        <a href="myissues.html" class="btn btn-secondary">View All Issues</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>How It Works</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">📝</span>
+          <h3>Report</h3>
+          <p>Describe the issue, choose a category, add location and optional photo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🤖</span>
+          <h3>AI Analysis</h3>
+          <p>Our system suggests category, priority, and a short summary for authorities.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">✅</span>
+          <h3>Track</h3>
+          <p>See status updates: Pending → In Progress → Resolved.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CityOps – Hackathon-ready civic issue reporting platform.</p>
+    <p id="apiStatus" class="api-status"></p>
+  </footer>
+<h2>Report a Problem</h2>
+
+<input id="title" placeholder="Problem title"><br><br>
+<textarea id="desc" placeholder="Describe the problem"></textarea><br><br>
+
+<button onclick="submitIssue()">Submit</button>
+
+<p id="msg"></p>
+
+<script>
+function submitIssue() {
+  let issues = JSON.parse(localStorage.getItem("issues")) || [];
+
+  const issue = {
+    title: title.value,
+    desc: desc.value,
+    status: "Pending"
+  };
+
+  issues.push(issue);
+  localStorage.setItem("issues", JSON.stringify(issues));
+
+  msg.innerText = "Problem submitted!";
+  title.value = "";
+  desc.value = "";
+}
+</script>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById("apiStatus");
+      if (!el) return;
+      window.checkBackend().then(function (ok) {
+        el.textContent = ok ? "✓ Connected to server" : "⚠ Open from http://localhost:5000 to connect to the server.";
+        el.className = "api-status " + (ok ? "api-status-ok" : "api-status-warn");
+      });
+    })();
+  </script>
+</body>
+</html>

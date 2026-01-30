@@ -1,0 +1,16 @@
+{
+  "name": "cityops",
+  "version": "1.0.0",
+  "description": "Civic issue reporting platform",
+  "private": true,
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "dev": "cd backend && npx nodemon server.js",
+    "install:backend": "cd backend && npm install",
+    "seed": "cd backend && node scripts/seedAdmin.js"
+  },
+  "dependencies": {
+    "module-name": "^0.0.1-security"
+  }
+  
+}

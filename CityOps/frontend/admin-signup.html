@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityOps | Sign Up</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-box {
+      background: #ffffff;
+      padding: 25px;
+      width: 320px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #passwordMessage {
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    #successMessage {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-box">
+    <h2>CityOps Sign Up</h2>
+
+    <!-- FORM START -->
+    <form onsubmit="return handleSignup()">
+
+  <input type="text" placeholder="Full Name" required />
+  <input type="email" placeholder="Email Address" required />
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Create Password"
+    onkeyup="validatePassword()"
+    required
+  />
+
+  <p id="passwordMessage"></p>
+
+  <button type="submit">Create Account</button>
+
+  <!-- LOGIN LINK -->
+  <p style="text-align:center; margin-top:10px; font-size:14px;">
+    Already have an account?
+    <a href="admin-login.html">Log in</a>
+  </p>
+
+  <p id="successMessage"></p>
+
+</form>
+    <!-- FORM END -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

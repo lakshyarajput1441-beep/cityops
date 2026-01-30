@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Issue | CityOps</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .card {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    input, select, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    img {
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Report a Civic Issue</h2>
+
+  <input id="title" placeholder="Issue Title">
+
+  <select id="category">
+    <option value="">Select Category</option>
+    <option>Road</option>
+    <option>Garbage</option>
+    <option>Water</option>
+    <option>Electricity</option>
+  </select>
+
+  <textarea id="description" placeholder="Describe the issue"></textarea>
+
+  <a href="map.html">  <button>LOCATION</button>
+</a>
+
+  <label>Upload Photo (optional)</label>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview">
+
+  <button onclick="submitIssue()">Submit Issue</button>
+</div>
+
+<script>
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+// 📸 PHOTO PREVIEW
+photoInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    preview.src = e.target.result;
+    preview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+});
+
+// 📤 SAVE ISSUE
+function submitIssue() {
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value.trim();
+
+  if (!title || !category || !description) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  const issue = {
+    id: Date.now(),
+    title,
+    category,
+    description,
+    photo: preview.src || null,
+    status: "Pending",
+    date: new Date().toLocaleString()
+  };
+
+  const issues = JSON.parse(localStorage.getItem("issues")) || [];
+  issues.push(issue);
+  localStorage.setItem("issues", JSON.stringify(issues));
+
+  alert("Issue reported successfully!");
+  window.location.href = "myissues.html";
+}
+</script>
+
+</body>
+<script src="script.js"></script>
+</html>
+<div class="translator-box">
+  <h3>Auto Translate to English</h3>
+
+<textarea id="issueInput" placeholder="Issue likho (Hindi / Hinglish / English)"></textarea>
+
+<button onclick="translateIssue()">Translate</button>
+
+ <textarea id="englishOutput" placeholder="English translation yaha aayega" readonly></textarea>
+
+</div>
